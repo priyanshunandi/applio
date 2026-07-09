@@ -1,0 +1,147 @@
+.skeleton {
+  background: var(--skeleton-base);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Variants */
+.text {
+  border-radius: var(--radius-sm);
+}
+
+.circular {
+  border-radius: 50%;
+}
+
+.rectangular {
+  border-radius: 0;
+}
+
+.rounded {
+  border-radius: var(--radius-md);
+}
+
+/* Animations */
+.pulse {
+  animation: skeleton-pulse 2s ease-in-out infinite;
+}
+
+.wave {
+  position: relative;
+}
+
+.wave::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--skeleton-highlight),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: skeleton-wave 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes skeleton-wave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Table Skeleton */
+.tableRow {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.tableCell {
+  padding: 16px 12px;
+  vertical-align: middle;
+}
+
+/* Card Skeleton */
+.card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardHeaderText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardStats {
+  display: flex;
+  gap: 24px;
+}
+
+/* Stats Card Skeleton */
+.statsCard {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.statsLabel {
+  margin-bottom: 4px;
+}
+
+.statsValue {
+  margin-bottom: 8px;
+}
+
+.statsBar {
+  border-radius: var(--radius-full);
+}
+
+/* List Item Skeleton */
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.listItemContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

@@ -1,0 +1,347 @@
+.wrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-primary);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.table th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.table th:last-child {
+  border-top-right-radius: 12px;
+}
+
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-secondary);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background 150ms;
+}
+
+.table tbody tr:hover {
+  background: var(--bg-secondary);
+}
+
+.table tbody tr.selected {
+  background: var(--info-bg);
+}
+
+.table tbody tr.selectable {
+  cursor: pointer;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 12px;
+}
+
+.table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 12px;
+}
+
+.colKeyword { min-width: 140px; }
+.colNotes { min-width: 160px; }
+.colTime { min-width: 80px; }
+.colScore { min-width: 100px; }
+.colPosition { min-width: 80px; }
+.colRankings { min-width: 180px; }
+.colChance { min-width: 80px; }
+.colActions { width: 50px; }
+
+.cellKeyword {
+  font-weight: 500;
+}
+
+.keywordText {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.cellNotes {
+  position: relative;
+}
+
+.notesInput {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  font-size: 12px;
+  background: white;
+  transition: all 150ms;
+  font-family: inherit;
+}
+
+.notesInput:focus {
+  border-color: var(--text-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--bg-muted);
+}
+
+.notesInput::placeholder {
+  color: var(--text-tertiary);
+}
+
+.notesText {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.cellTime {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.timeText {
+  font-weight: 500;
+}
+
+.scoreBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 80px;
+}
+
+.scoreValue {
+  font-weight: 600;
+  font-size: 13px;
+  min-width: 24px;
+}
+
+.scoreTrack {
+  flex: 1;
+  height: 4px;
+  background: var(--border-primary);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.scoreFill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 250ms;
+}
+
+.positionBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 44px;
+}
+
+.positionTop {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.positionGood {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.positionOk {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.positionPoor {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.positionNone {
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+}
+
+.cellRankings {
+  padding: 10px 16px;
+}
+
+.rankingsRow {
+  display: flex;
+  align-items: center;
+}
+
+.rankApp {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin-left: -8px;
+  transition: transform 150ms;
+}
+
+.rankApp:first-child {
+  margin-left: 0;
+}
+
+.rankApp:hover {
+  transform: translateY(-2px);
+  z-index: 20 !important;
+}
+
+.rankApp.clickable {
+  cursor: pointer;
+}
+
+.rankApp.clickable:hover img,
+.rankApp.clickable:hover .rankAppPlaceholder {
+  box-shadow: 0 0 0 2px var(--text-primary);
+}
+
+.rankApp img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid white;
+  box-shadow: var(--shadow-sm);
+}
+
+.rankAppPlaceholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--bg-muted);
+  border: 2px solid white;
+}
+
+.rankNumber {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 14px;
+  height: 14px;
+  background: var(--text-primary);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid white;
+}
+
+.chanceBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.chanceHigh {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.chanceMedium {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.chanceLow {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.chanceNone {
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+}
+
+.cellActions {
+  text-align: right;
+}
+
+.removeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all 150ms;
+  opacity: 0;
+}
+
+.table tbody tr:hover .removeBtn {
+  opacity: 1;
+}
+
+.removeBtn:hover {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+.emptyIcon {
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty p {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0 0 6px;
+}
+
+.empty span {
+  font-size: 13px;
+}
